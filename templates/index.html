@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sabor & Arte | Receitas</title>
+
+    <!-- CSS separado -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="{{ url_for('index') }}" class="logo">
+                Sabor<span>&</span>Arte
+            </a>
+
+            <div class="nav-links">
+                <a href="#receitas">Receitas</a>
+                <a href="#sobre">Sobre</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="tag">🍴 Culinária para todos</span>
+
+                <h1>
+                    Sabores que
+                    <span>inspiram</span>
+                </h1>
+
+                <p>
+                    Descubra receitas deliciosas, práticas e variadas
+                    para transformar qualquer refeição em um momento especial.
+                </p>
+
+                <a href="#receitas" class="hero-button">
+                    Explorar receitas ↓
+                </a>
+            </div>
+        </section>
+
+
+        <section class="recipes-section" id="receitas">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">NOSSAS RECEITAS</span>
+                    <h2>Escolha seu próximo prato</h2>
+                </div>
+
+                <p>
+                    Receitas selecionadas para você cozinhar,
+                    experimentar e compartilhar.
+                </p>
+            </div>
+
+
+            <div class="recipe-grid">
+
+                {% for receita in receitas %}
+
+                <article class="recipe-card">
+
+                    <div class="recipe-image">
+                        <img
+                            src="{{ receita.imagem }}"
+                            alt="{{ receita.nome }}"
+                        >
+
+                        <span class="time">
+                            ⏱ {{ receita.tempo }}
+                        </span>
+                    </div>
+
+                    <div class="recipe-content">
+
+                        <a
+                            href="{{ url_for('receita', receita_id=receita.id) }}"
+                            class="recipe-title"
+                        >
+                            {{ receita.nome }}
+                        </a>
+
+                        <p>
+                            {{ receita.descricao }}
+                        </p>
+
+                        <a
+                            href="{{ url_for('receita', receita_id=receita.id) }}"
+                            class="read-more"
+                        >
+                            Ver receita →
+                        </a>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <section class="about" id="sobre">
+
+            <div class="about-icon">🥘</div>
+
+            <div>
+                <span class="section-label">SOBRE O SABOR & ARTE</span>
+
+                <h2>
+                    Cozinhar é transformar
+                    ingredientes em memórias.
+                </h2>
+
+                <p>
+                    Nosso objetivo é reunir receitas saborosas e fáceis
+                    de preparar, ajudando você a descobrir novos sabores
+                    e aproveitar ainda mais o prazer de cozinhar.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 Sabor & Arte · Feito com ❤️ para quem ama cozinhar.</p>
+    </footer>
+
+</body>
+</html>

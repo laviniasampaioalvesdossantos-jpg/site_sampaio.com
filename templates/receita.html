@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ receita.nome }} | Sabor & Arte</title>
+
+    <!-- CSS separado -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="{{ url_for('index') }}" class="logo">
+                Sabor<span>&</span>Arte
+            </a>
+
+            <div class="nav-links">
+                <a href="{{ url_for('index') }}">Receitas</a>
+                <a href="{{ url_for('index') }}#sobre">Sobre</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main class="recipe-page">
+
+        <a href="{{ url_for('index') }}" class="back-button">
+            ← Voltar para receitas
+        </a>
+
+
+        <section class="recipe-hero">
+
+            <div class="recipe-detail-image">
+                <img
+                    src="{{ receita.imagem }}"
+                    alt="{{ receita.nome }}"
+                >
+            </div>
+
+            <div class="recipe-info">
+
+                <span class="section-label">RECEITA</span>
+
+                <h1>{{ receita.nome }}</h1>
+
+                <p class="recipe-description">
+                    {{ receita.descricao }}
+                </p>
+
+                <div class="recipe-time">
+                    <span>⏱</span>
+                    <div>
+                        <small>Tempo de preparo</small>
+                        <strong>{{ receita.tempo }}</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="recipe-details">
+
+            <div class="ingredients">
+
+                <div class="details-heading">
+                    <span>01</span>
+                    <h2>Ingredientes</h2>
+                </div>
+
+                <ul>
+                    {% for ingrediente in receita.ingredientes %}
+                    <li>
+                        <span>✓</span>
+                        {{ ingrediente }}
+                    </li>
+                    {% endfor %}
+                </ul>
+
+            </div>
+
+
+            <div class="preparation">
+
+                <div class="details-heading">
+                    <span>02</span>
+                    <h2>Modo de preparo</h2>
+                </div>
+
+                <ol>
+                    {% for passo in receita.preparo %}
+                    <li>
+                        <div class="step-number">
+                            {{ loop.index }}
+                        </div>
+
+                        <p>{{ passo }}</p>
+                    </li>
+                    {% endfor %}
+                </ol>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 Sabor & Arte · Feito com ❤️ para quem ama cozinhar.</p>
+    </footer>
+
+</body>
+</html>
